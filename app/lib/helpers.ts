@@ -38,9 +38,20 @@ export function copyErrorMessage(record: NiraRecord) {
   const operador = record['Operador']
   const id = record.Nome.replace(/\s*[- ]*\d{2}\/\d{2}\/\d{4}.*$/, "").trim();
   const reasons = getErrorReason(record).join(' e ')
-  const operacao = operador.replace('Operao','Operação')
+  const operacao = operador.replace('Operao', 'Operação')
 
   const text = `Favor refazer a análise da amostra ${id} devido a ${reasons} - ${operacao}.`
 
   navigator.clipboard.writeText(text)
-}   
+}
+
+export function getSampleGroup(
+  name: string
+): string {
+  return name
+    .replace(
+      /\s*[- ]*\d{2}\/\d{2}\/\d{4}.*$/,
+      ''
+    )
+    .trim()
+}

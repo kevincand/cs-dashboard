@@ -10,11 +10,13 @@ import { NiraRecord } from '@/lib/types'
 interface Props {
   record: NiraRecord
   onDelete: (name: string) => void
+  onFilterSample: (sample: string) => void
 }
 
 export function DataCard({
   record,
   onDelete,
+  onFilterSample,
 }: Props) {
   const error = hasError(record)
 
@@ -34,9 +36,19 @@ export function DataCard({
         <Trash2 size={16} />
       </button>
       <div className="mb-3">
-        <h2 className="text-base font-bold">
+        <button
+          onClick={() =>
+            onFilterSample(
+              record.Nome.replace(
+                /\s*[- ]*\d{2}\/\d{2}\/\d{4}.*$/,
+                ''
+              ).trim()
+            )
+          }
+          className="text-left text-base font-bold text-blue-600 hover:underline"
+        >
           {record.Nome}
-        </h2>
+        </button>
 
         <p className="text-sm text-neutral-500">
           {record['Data/Hora']}

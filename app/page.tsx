@@ -15,6 +15,7 @@ import {
   SortDirection,
   SortKey,
 } from '@/lib/types'
+import { getSampleGroup } from '@/lib/helpers'
 
 const STORAGE_KEY = 'nira-dashboard-data'
 
@@ -30,6 +31,9 @@ export default function HomePage() {
     useState<SortDirection>('asc')
 
   const [loaded, setLoaded] = useState(false)
+
+  const [sampleFilter, setSampleFilter] =
+    useState<string | null>(null)
 
   useEffect(() => {
     const saved =
@@ -97,11 +101,25 @@ export default function HomePage() {
 
     if (!confirmed) return
 
-    setData((current) =>
-      current.filter(
+    setData((current) => {
+      const updated = current.filter(
         (item) => item.Nome !== name
       )
-    )
+
+      if (sampleFilter) {
+        const stillExists = updated.some(
+          (item) =>
+            getSampleGroup(item.Nome) ===
+            sampleFilter
+        )
+
+        if (!stillExists) {
+          setSampleFilter(null)
+        }
+      }
+
+      return updated
+    })
   }
 
   function clearStorage() {
@@ -115,8 +133,18 @@ export default function HomePage() {
     setData([])
   }
 
+  const filteredData = useMemo(() => {
+    if (!sampleFilter) return data
+
+    return data.filter(
+      (item) =>
+        getSampleGroup(item.Nome) ===
+        sampleFilter
+    )
+  }, [data, sampleFilter])
+
   const sortedData = useMemo(() => {
-    return [...data].sort((a, b) => {
+    return [...filteredData].sort((a, b) => {
       const aValue = a[sortKey]
       const bValue = b[sortKey]
 
@@ -137,7 +165,11 @@ export default function HomePage() {
           String(aValue)
         )
     })
-  }, [data, sortDirection, sortKey])
+  }, [
+    filteredData,
+    sortDirection,
+    sortKey,
+  ])
 
   return (
     <main className="min-h-screen bg-neutral-50 p-4 lg:p-8">
@@ -170,7 +202,25 @@ export default function HomePage() {
             )}
           </div>
         </div>
+        {sampleFilter && (
+          <div className="flex items-center gap-3 rounded-xl border bg-white px-4 py-3">
+            <span className="text-sm">
+              Filtro ativo:
+              <strong className="ml-1">
+                {sampleFilter}
+              </strong>
+            </span>
 
+            <button
+              onClick={() =>
+                setSampleFilter(null)
+              }
+              className="rounded-lg border px-3 py-1 text-sm hover:bg-neutral-100"
+            >
+              Limpar filtro
+            </button>
+          </div>
+        )}
         {sortedData.length === 0 ? (
           <EmptyState />
         ) : (
@@ -181,6 +231,7 @@ export default function HomePage() {
               sortDirection={sortDirection}
               onSort={handleSort}
               onDelete={handleDelete}
+              onFilterSample={setSampleFilter}
             />
 
             <div className="grid gap-4 lg:hidden">
@@ -189,6 +240,7 @@ export default function HomePage() {
                   key={index}
                   record={record}
                   onDelete={handleDelete}
+                  onFilterSample={setSampleFilter}
                 />
               ))}
             </div>

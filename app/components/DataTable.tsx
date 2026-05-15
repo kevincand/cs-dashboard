@@ -12,12 +12,14 @@ import {
 } from '@/lib/types'
 import { SortButton } from './SortButton'
 
+
 interface Props {
   data: NiraRecord[]
   sortKey: SortKey
   sortDirection: SortDirection
   onSort: (key: SortKey) => void
   onDelete: (name: string) => void
+  onFilterSample: (sample: string) => void
 }
 
 export function DataTable({
@@ -26,6 +28,7 @@ export function DataTable({
   sortDirection,
   onSort,
   onDelete,
+  onFilterSample,
 }: Props) {
   return (
     <div className="hidden overflow-auto rounded-2xl border lg:block">
@@ -73,7 +76,23 @@ export function DataTable({
                       key={idx}
                       className="px-4 py-3"
                     >
-                      {String(value)}
+                      {idx === 0 ? (
+                        <button
+                          onClick={() =>
+                            onFilterSample(
+                              record.Nome.replace(
+                                /\s*[- ]*\d{2}\/\d{2}\/\d{4}.*$/,
+                                ''
+                              ).trim()
+                            )
+                          }
+                          className="text-left font-medium text-blue-600 hover:underline"
+                        >
+                          {String(value)}
+                        </button>
+                      ) : (
+                        String(value)
+                      )}
                     </td>
                   )
                 )}
