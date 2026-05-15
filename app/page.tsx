@@ -90,6 +90,20 @@ export default function HomePage() {
     setSortDirection('asc')
   }
 
+  function handleDelete(name: string) {
+    const confirmed = confirm(
+      `Excluir registro ${name}?`
+    )
+
+    if (!confirmed) return
+
+    setData((current) =>
+      current.filter(
+        (item) => item.Nome !== name
+      )
+    )
+  }
+
   function clearStorage() {
     const confirmed = confirm(
       'Deseja limpar os dados salvos?'
@@ -166,6 +180,7 @@ export default function HomePage() {
               sortKey={sortKey}
               sortDirection={sortDirection}
               onSort={handleSort}
+              onDelete={handleDelete}
             />
 
             <div className="grid gap-4 lg:hidden">
@@ -173,6 +188,7 @@ export default function HomePage() {
                 <DataCard
                   key={index}
                   record={record}
+                  onDelete={handleDelete}
                 />
               ))}
             </div>

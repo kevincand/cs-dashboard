@@ -45,14 +45,14 @@ export function parseCsv(
                   normalizeHeader(key)
                 ] = row[key]
               })
-              
+              console.log(normalized, normalized['operador']);
               return {
                 Nome:
                   normalized['nome'] || '',
-
-                Operador:
+                
+                Operador: 
                   normalized['operador']
-                    .replace(/\uFFFD/g, '') || '', //isso também precisa ser refatorado
+                    ?.replace(/\uFFFD/g, '') || '', //isso também precisa ser refatorado
 
                 'Data/Hora':
                   normalized['data/hora'] ||

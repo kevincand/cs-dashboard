@@ -1,6 +1,6 @@
 'use client'
 
-import { Copy } from 'lucide-react'
+import { Copy, Trash2 } from 'lucide-react'
 import {
   copyErrorMessage,
   hasError,
@@ -9,21 +9,30 @@ import { NiraRecord } from '@/lib/types'
 
 interface Props {
   record: NiraRecord
+  onDelete: (name: string) => void
 }
 
 export function DataCard({
   record,
+  onDelete,
 }: Props) {
   const error = hasError(record)
 
   return (
     <div
-      className={`rounded-2xl border p-4 shadow-sm lg:hidden ${
-        error
-          ? 'border-red-300 bg-red-50'
-          : 'border-neutral-200'
-      }`}
+      className={`relative rounded-2xl border p-4 shadow-sm lg:hidden ${error
+        ? 'border-red-300 bg-red-50'
+        : 'border-neutral-200'
+        }`}
     >
+      <button
+        onClick={() =>
+          onDelete(record.Nome)
+        }
+        className="absolute right-3 top-3 rounded-lg p-2 text-neutral-400 transition hover:bg-red-100 hover:text-red-600"
+      >
+        <Trash2 size={16} />
+      </button>
       <div className="mb-3">
         <h2 className="text-base font-bold">
           {record.Nome}

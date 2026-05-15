@@ -1,6 +1,6 @@
 'use client'
 
-import { Copy } from 'lucide-react'
+import { Copy, Trash2 } from 'lucide-react'
 import {
   copyErrorMessage,
   hasError,
@@ -17,6 +17,7 @@ interface Props {
   sortKey: SortKey
   sortDirection: SortDirection
   onSort: (key: SortKey) => void
+  onDelete: (name: string) => void
 }
 
 export function DataTable({
@@ -24,6 +25,7 @@ export function DataTable({
   sortKey,
   sortDirection,
   onSort,
+  onDelete,
 }: Props) {
   return (
     <div className="hidden overflow-auto rounded-2xl border lg:block">
@@ -77,17 +79,28 @@ export function DataTable({
                 )}
 
                 <td className="px-4 py-3">
-                  {error && (
+                  <div className="flex justify-end gap-2">
+                    {error && (
+                      <button
+                        onClick={() =>
+                          copyErrorMessage(record)
+                        }
+                        className="flex items-center gap-2 rounded-lg border border-red-300 px-3 py-2 text-red-600 hover:bg-red-100"
+                      >
+                        <Copy size={16} />
+                        Copiar
+                      </button>
+                    )}
+
                     <button
                       onClick={() =>
-                        copyErrorMessage(record)
+                        onDelete(record.Nome)
                       }
-                      className="flex items-center gap-2 rounded-lg border border-red-300 px-3 py-2 text-red-600 hover:bg-red-100"
+                      className="rounded-lg p-2 text-neutral-400 transition hover:bg-red-100 hover:text-red-600"
                     >
-                      <Copy size={16} />
-                      Copiar
+                      <Trash2 size={16} />
                     </button>
-                  )}
+                  </div>
                 </td>
               </tr>
             )
