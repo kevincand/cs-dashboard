@@ -45,7 +45,17 @@ export function DataCard({
               ).trim()
             )
           }
-          className="text-left text-base font-bold text-blue-600 hover:underline"
+          className="
+            cursor-pointer
+            rounded-md
+            px-1
+            py-1
+            text-left
+            text-base
+            font-bold
+            transition
+            hover:bg-neutral-100
+          "
         >
           {record.Nome}
         </button>

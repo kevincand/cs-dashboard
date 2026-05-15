@@ -86,7 +86,16 @@ export function DataTable({
                               ).trim()
                             )
                           }
-                          className="text-left font-medium text-blue-600 hover:underline"
+                          className="
+                            cursor-pointer
+                            rounded-md
+                            px-2
+                            py-1
+                            text-left
+                            font-medium
+                            transition
+                            hover:bg-neutral-200
+                          "
                         >
                           {String(value)}
                         </button>
