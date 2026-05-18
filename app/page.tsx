@@ -11,6 +11,7 @@ import { FileUpload } from '@/components/FileUpload'
 
 import { parseCsv } from '@/lib/csv'
 import {
+  AnalysisStatus,
   NiraRecord,
   SortDirection,
   SortKey,
@@ -95,6 +96,7 @@ export default function HomePage() {
   }
 
   function handleDelete(name: string) {
+
     const confirmed = confirm(
       `Excluir registro ${name}?`
     )
@@ -122,6 +124,7 @@ export default function HomePage() {
     })
   }
 
+
   function clearStorage() {
     const confirmed = confirm(
       'Deseja limpar os dados salvos?'
@@ -142,6 +145,22 @@ export default function HomePage() {
         sampleFilter
     )
   }, [data, sampleFilter])
+
+  function updateStatus(
+    name: string,
+    status: AnalysisStatus
+  ) {
+    setData((current) =>
+      current.map((item) =>
+        item.Nome === name
+          ? {
+            ...item,
+            status,
+          }
+          : item
+      )
+    )
+  }
 
   const sortedData = useMemo(() => {
     return [...filteredData].sort((a, b) => {
@@ -232,6 +251,7 @@ export default function HomePage() {
               onSort={handleSort}
               onDelete={handleDelete}
               onFilterSample={setSampleFilter}
+              onStatusChange={updateStatus}
             />
 
             <div className="grid gap-4 lg:hidden">
@@ -241,6 +261,7 @@ export default function HomePage() {
                   record={record}
                   onDelete={handleDelete}
                   onFilterSample={setSampleFilter}
+                   onStatusChange={updateStatus}
                 />
               ))}
             </div>
@@ -249,4 +270,6 @@ export default function HomePage() {
       </div>
     </main>
   )
+
 }
+

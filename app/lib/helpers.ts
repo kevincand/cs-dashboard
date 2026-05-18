@@ -22,13 +22,21 @@ export function getErrorReason(record: NiraRecord): string[] {
 
   const protein = record['Proteína']
   const humidity = record['Umidade']
+  const oil = record['Óleo']
 
-  if (protein < 45 || protein > 47) {
-    reasons.push('Proteína fora do padrão')
+  if (protein > 47) {
+    reasons.push('Proteína alta')
+  }
+  if (protein < 45) {
+    reasons.push('Proteína baixa')
   }
 
   if (humidity > 12.5) {
     reasons.push('Umidade elevada')
+  }
+
+  if (oil > 2.25 && protein > 48) { // TIPO 1 - Óleo elevado para % de proteína
+    reasons.push('Óleo muito elevado')
   }
 
   return reasons
@@ -54,4 +62,23 @@ export function getSampleGroup(
       ''
     )
     .trim()
+}
+
+export function getStatusColor(
+  status?: string, error?: Boolean
+) {
+  switch (status) {
+    case 'Analisado':
+      return 'bg-blue-100 border-blue-200'
+
+    case 'Conferido':
+      return 'bg-green-100  border-green-200'
+
+    /* default:
+      return 'bg-neutral-100 text-neutral-700 border-neutral-200' */
+  }
+  if (error){
+     return 'border-b border-red-200 bg-red-50'
+  }
+  return 'border-b' 
 }

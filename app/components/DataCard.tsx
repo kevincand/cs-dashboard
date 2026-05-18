@@ -3,6 +3,7 @@
 import { Copy, Trash2 } from 'lucide-react'
 import {
   copyErrorMessage,
+  getStatusColor,
   hasError,
 } from '@/lib/helpers'
 import { NiraRecord } from '@/lib/types'
@@ -11,20 +12,25 @@ interface Props {
   record: NiraRecord
   onDelete: (name: string) => void
   onFilterSample: (sample: string) => void
+  onStatusChange: (
+    name: string,
+    status: any
+  ) => void
 }
+import { StatusSelect } from './StatusSelect'
 
 export function DataCard({
   record,
   onDelete,
   onFilterSample,
+  onStatusChange,
 }: Props) {
   const error = hasError(record)
 
   return (
     <div
-      className={`relative rounded-2xl border p-4 shadow-sm lg:hidden ${error
-        ? 'border-red-300 bg-red-50'
-        : 'border-neutral-200'
+      className={`relative rounded-2xl border p-4 shadow-sm lg:hidden ${ 
+                          getStatusColor(record.status, error)
         }`}
     >
       <button
@@ -64,7 +70,17 @@ export function DataCard({
           {record['Data/Hora']}
         </p>
       </div>
-
+      <div className="mb-4">
+        <StatusSelect
+          value={record.status}
+          onChange={(status) =>
+            onStatusChange(
+              record.Nome,
+              status
+            )
+          }
+        />
+      </div>
       <div className="mb-4 grid grid-cols-2 gap-3">
         <div className="rounded-xl bg-neutral-100 p-3">
           <p className="text-xs text-neutral-500">

@@ -3,6 +3,7 @@
 import { Copy, Trash2 } from 'lucide-react'
 import {
   copyErrorMessage,
+  getStatusColor,
   hasError,
 } from '@/lib/helpers'
 import {
@@ -11,6 +12,7 @@ import {
   SortKey,
 } from '@/lib/types'
 import { SortButton } from './SortButton'
+import { StatusSelect } from './StatusSelect'
 
 
 interface Props {
@@ -20,6 +22,10 @@ interface Props {
   onSort: (key: SortKey) => void
   onDelete: (name: string) => void
   onFilterSample: (sample: string) => void
+  onStatusChange: (
+    name: string,
+    status: any
+  ) => void
 }
 
 export function DataTable({
@@ -29,6 +35,7 @@ export function DataTable({
   onSort,
   onDelete,
   onFilterSample,
+  onStatusChange,
 }: Props) {
   return (
     <div className="hidden overflow-auto rounded-2xl border lg:block">
@@ -50,7 +57,9 @@ export function DataTable({
                 />
               </th>
             ))}
-
+            <th className="px-4 py-3">
+              Status
+            </th>
             <th className="px-4 py-3">
               Ações
             </th>
@@ -64,10 +73,8 @@ export function DataTable({
             return (
               <tr
                 key={index}
-                className={
-                  error
-                    ? 'border-b border-red-200 bg-red-50'
-                    : 'border-b'
+                className={ 
+                    getStatusColor(record.status, error)
                 }
               >
                 {Object.values(record).map(
@@ -105,7 +112,7 @@ export function DataTable({
                     </td>
                   )
                 )}
-
+                
                 <td className="px-4 py-3">
                   <div className="flex justify-end gap-2">
                     {error && (
@@ -113,7 +120,7 @@ export function DataTable({
                         onClick={() =>
                           copyErrorMessage(record)
                         }
-                        className="flex items-center gap-2 rounded-lg border border-red-300 px-3 py-2 text-red-600 hover:bg-red-100"
+                        className="flex items-center gap-2 rounded-lg border border-red-300 px-3 py-2 text-red-600 hover:bg-red-100 "
                       >
                         <Copy size={16} />
                         Copiar
@@ -130,9 +137,21 @@ export function DataTable({
                     </button>
                   </div>
                 </td>
-              </tr>
+              <td className="px-4 py-3">
+                  <StatusSelect
+                    value={record.status}
+                    onChange={(status) =>
+                      onStatusChange(
+                        record.Nome,
+                        status
+                      )
+                    }
+                  />
+                </td>
+              </tr>  
             )
           })}
+          
         </tbody>
       </table>
     </div>

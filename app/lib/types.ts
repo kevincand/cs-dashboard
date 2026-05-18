@@ -10,8 +10,14 @@ export interface NiraRecord {
   'Cinzas': number
   'Fibra': number
   'Densidade': number
+  status?: AnalysisStatus
 }
 
 export type SortKey = keyof NiraRecord
 
 export type SortDirection = 'asc' | 'desc'
+
+export type AnalysisStatus =
+  | 'Pendente'
+  | 'Analisado'
+  | 'Conferido'
